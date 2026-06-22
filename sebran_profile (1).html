@@ -1,0 +1,1864 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEBRAN_M — Digital Profile</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #07070f;
+        --bg2: #0d0d1c;
+        --bg3: #12121f;
+        --border: rgba(255, 255, 255, 0.07);
+        --border2: rgba(255, 255, 255, 0.12);
+        --purple: #7c3aed;
+        --purple-l: #a78bfa;
+        --cyan: #06b6d4;
+        --cyan-l: #67e8f9;
+        --green: #10b981;
+        --text: #f1f5f9;
+        --text2: #94a3b8;
+        --text3: #475569;
+        --mono: "DM Mono", monospace;
+        --display: "Syne", sans-serif;
+        --body: "Lato", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--body);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ── NOISE OVERLAY ── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+        pointer-events: none;
+      }
+
+      /* ── CURSOR ── */
+      .cursor {
+        width: 12px;
+        height: 12px;
+        background: var(--purple);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transition:
+          transform 0.1s,
+          opacity 0.2s;
+        mix-blend-mode: screen;
+      }
+      .cursor-trail {
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(124, 58, 237, 0.3);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        transition:
+          left 0.12s ease,
+          top 0.12s ease;
+      }
+
+      /* ── NAVBAR ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem 4rem;
+        background: rgba(7, 7, 15, 0.85);
+        backdrop-filter: blur(20px);
+        border-bottom: 0.5px solid var(--border);
+        transition: padding 0.3s;
+      }
+      nav.scrolled {
+        padding: 0.85rem 4rem;
+      }
+      .nav-logo {
+        font-family: var(--display);
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: var(--text);
+      }
+      .nav-logo span {
+        color: var(--purple-l);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2.25rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text3);
+        text-decoration: none;
+        transition: color 0.2s;
+        position: relative;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--purple-l);
+        transition: width 0.25s;
+      }
+      .nav-links a:hover {
+        color: var(--purple-l);
+      }
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* ── HERO ── */
+      #home {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 7rem 4rem 4rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        pointer-events: none;
+      }
+      .glow-1 {
+        width: 500px;
+        height: 500px;
+        background: rgba(124, 58, 237, 0.12);
+        top: -100px;
+        right: -100px;
+      }
+      .glow-2 {
+        width: 400px;
+        height: 400px;
+        background: rgba(6, 182, 212, 0.08);
+        bottom: 0;
+        left: -80px;
+      }
+
+      .hero-inner {
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-eyebrow {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--cyan);
+        margin-bottom: 1.25rem;
+        opacity: 0;
+        animation: fadeUp 0.7s 0.2s forwards;
+      }
+
+      .hero-name {
+        font-family: var(--display);
+        font-size: clamp(3rem, 6vw, 5.5rem);
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -2px;
+        color: var(--text);
+        margin-bottom: 0.5rem;
+        opacity: 0;
+        animation: fadeUp 0.7s 0.35s forwards;
+      }
+      .hero-name .accent {
+        color: var(--purple-l);
+      }
+
+      .hero-title {
+        font-family: var(--display);
+        font-size: clamp(1rem, 2.5vw, 1.5rem);
+        font-weight: 600;
+        color: var(--text2);
+        margin-bottom: 1.75rem;
+        opacity: 0;
+        animation: fadeUp 0.7s 0.5s forwards;
+      }
+
+      .hero-desc {
+        font-size: 1rem;
+        color: var(--text2);
+        line-height: 1.8;
+        max-width: 480px;
+        margin-bottom: 2.5rem;
+        opacity: 0;
+        animation: fadeUp 0.7s 0.65s forwards;
+      }
+
+      .hero-cta {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        opacity: 0;
+        animation: fadeUp 0.7s 0.8s forwards;
+      }
+
+      .btn-primary {
+        padding: 0.85rem 2rem;
+        background: linear-gradient(135deg, var(--purple), var(--cyan));
+        color: #fff;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 0.9rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        opacity: 0.85;
+        transform: translateY(-2px);
+      }
+
+      .btn-outline {
+        padding: 0.85rem 2rem;
+        background: transparent;
+        color: var(--text2);
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 0.9rem;
+        border: 0.5px solid var(--border2);
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          color 0.2s,
+          transform 0.2s;
+        display: inline-block;
+      }
+      .btn-outline:hover {
+        border-color: var(--purple-l);
+        color: var(--purple-l);
+        transform: translateY(-2px);
+      }
+
+      /* ── AVATAR CARD ── */
+      .hero-card {
+        opacity: 0;
+        animation: fadeIn 1s 0.4s forwards;
+        position: relative;
+      }
+      .avatar-card {
+        background: var(--bg2);
+        border: 0.5px solid var(--border);
+        border-radius: 24px;
+        padding: 2.5rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .avatar-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--purple), var(--cyan));
+      }
+      .avatar-big {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--purple), var(--cyan));
+        padding: 3px;
+        margin: 0 auto 1.5rem;
+      }
+      .avatar-big-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: #151530;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--display);
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--purple-l);
+      }
+      .card-name {
+        font-family: var(--display);
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 0.25rem;
+      }
+      .card-role {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--text3);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+      }
+      .badge-group {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 1.75rem;
+      }
+      .chip {
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        font-family: var(--mono);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .chip-p {
+        background: rgba(124, 58, 237, 0.18);
+        color: #c4b5fd;
+        border: 0.5px solid rgba(124, 58, 237, 0.35);
+      }
+      .chip-c {
+        background: rgba(6, 182, 212, 0.14);
+        color: #67e8f9;
+        border: 0.5px solid rgba(6, 182, 212, 0.3);
+      }
+      .chip-g {
+        background: rgba(16, 185, 129, 0.14);
+        color: #6ee7b7;
+        border: 0.5px solid rgba(16, 185, 129, 0.3);
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 16px;
+        background: rgba(16, 185, 129, 0.08);
+        border: 0.5px solid rgba(16, 185, 129, 0.25);
+        border-radius: 999px;
+        font-size: 0.72rem;
+        color: #6ee7b7;
+        font-family: var(--mono);
+      }
+      .dot-pulse {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        animation: pulse 2s infinite;
+      }
+
+      /* ── SECTIONS ── */
+      section {
+        padding: 6rem 4rem;
+        position: relative;
+      }
+      .section-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .section-tag {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--cyan);
+        margin-bottom: 0.75rem;
+      }
+      .section-title {
+        font-family: var(--display);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        color: var(--text);
+        letter-spacing: -1px;
+        margin-bottom: 1rem;
+      }
+      .section-sub {
+        font-size: 1rem;
+        color: var(--text2);
+        line-height: 1.8;
+        max-width: 560px;
+        margin-bottom: 3rem;
+      }
+
+      /* ── ABOUT ── */
+      #about {
+        background: var(--bg2);
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: start;
+      }
+      .about-text p {
+        color: var(--text2);
+        line-height: 1.85;
+        margin-bottom: 1.25rem;
+        font-size: 1rem;
+      }
+      .about-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .stat-card {
+        background: var(--bg3);
+        border: 0.5px solid var(--border);
+        border-radius: 14px;
+        padding: 1.5rem;
+        text-align: center;
+        transition:
+          border-color 0.25s,
+          transform 0.25s;
+      }
+      .stat-card:hover {
+        border-color: var(--purple);
+        transform: translateY(-4px);
+      }
+      .stat-number {
+        font-family: var(--display);
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--purple-l);
+        display: block;
+      }
+      .stat-desc {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text3);
+        margin-top: 4px;
+      }
+
+      /* ── SKILLS ── */
+      #skills {
+        background: var(--bg);
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.25rem;
+      }
+      .skill-item {
+        background: var(--bg2);
+        border: 0.5px solid var(--border);
+        border-radius: 16px;
+        padding: 1.75rem;
+        transition:
+          border-color 0.25s,
+          transform 0.25s;
+        cursor: default;
+      }
+      .skill-item:hover {
+        border-color: var(--purple);
+        transform: translateY(-4px);
+      }
+      .skill-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1rem;
+      }
+      .skill-icon-wrap {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: rgba(124, 58, 237, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        color: var(--purple-l);
+      }
+      .skill-item h3 {
+        font-family: var(--display);
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .skill-item p {
+        font-size: 0.88rem;
+        color: var(--text2);
+        line-height: 1.6;
+        margin-bottom: 1.25rem;
+      }
+      .skill-bar-wrap {
+        margin-top: 0.5rem;
+      }
+      .skill-bar-label {
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        color: var(--text3);
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+      }
+      .skill-bar {
+        height: 4px;
+        background: var(--border);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .skill-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--purple), var(--cyan));
+        border-radius: 2px;
+        width: 0%;
+        transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      /* ── PORTFOLIO ── */
+      #portfolio {
+        background: var(--bg2);
+      }
+
+      .filter-bar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 2.5rem;
+      }
+      .filter-btn {
+        padding: 7px 18px;
+        background: transparent;
+        border: 0.5px solid var(--border2);
+        border-radius: 999px;
+        color: var(--text3);
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .filter-btn:hover {
+        border-color: var(--purple-l);
+        color: var(--purple-l);
+      }
+      .filter-btn.active {
+        background: var(--purple);
+        border-color: var(--purple);
+        color: #fff;
+      }
+
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .project-card {
+        background: var(--bg3);
+        border: 0.5px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          border-color 0.25s,
+          transform 0.25s,
+          opacity 0.35s;
+      }
+      .project-card:hover {
+        border-color: var(--purple);
+        transform: translateY(-6px);
+      }
+      .project-card.hidden {
+        display: none;
+      }
+
+      .project-thumb {
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .project-thumb .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(124, 58, 237, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.25s;
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        color: #fff;
+        text-transform: uppercase;
+      }
+      .project-card:hover .overlay {
+        opacity: 1;
+      }
+
+      .thumb-1 {
+        background: linear-gradient(135deg, #1a0a2e, #2d1060);
+      }
+      .thumb-2 {
+        background: linear-gradient(135deg, #051a2e, #0a3a5e);
+      }
+      .thumb-3 {
+        background: linear-gradient(135deg, #071a14, #0d3a2a);
+      }
+      .thumb-4 {
+        background: linear-gradient(135deg, #1a0d0a, #3a1a10);
+      }
+      .thumb-5 {
+        background: linear-gradient(135deg, #0a0a1a, #1a1050);
+      }
+      .thumb-6 {
+        background: linear-gradient(135deg, #0d1a0d, #1a3a20);
+      }
+
+      .project-body {
+        padding: 1.5rem;
+      }
+      .project-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+      }
+      .project-tag {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--cyan);
+      }
+      .project-year {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        color: var(--text3);
+      }
+      .project-title {
+        font-family: var(--display);
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.5rem;
+      }
+      .project-desc {
+        font-size: 0.88rem;
+        color: var(--text2);
+        line-height: 1.65;
+        margin-bottom: 1.25rem;
+      }
+      .project-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .project-tags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .ptag {
+        padding: 3px 10px;
+        background: rgba(124, 58, 237, 0.12);
+        border: 0.5px solid rgba(124, 58, 237, 0.25);
+        border-radius: 999px;
+        font-size: 0.68rem;
+        color: var(--purple-l);
+        font-family: var(--mono);
+      }
+      .project-arrow {
+        color: var(--text3);
+        font-size: 0.8rem;
+        transition:
+          color 0.2s,
+          transform 0.2s;
+      }
+      .project-card:hover .project-arrow {
+        color: var(--purple-l);
+        transform: translate(3px, -3px);
+      }
+
+      /* ── MODAL ── */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(8px);
+        z-index: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      .modal-backdrop.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .modal {
+        background: var(--bg2);
+        border: 0.5px solid var(--border2);
+        border-radius: 24px;
+        max-width: 640px;
+        width: 100%;
+        overflow: hidden;
+        transform: scale(0.9) translateY(20px);
+        transition: transform 0.3s;
+      }
+      .modal-backdrop.open .modal {
+        transform: scale(1) translateY(0);
+      }
+      .modal-thumb {
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        position: relative;
+      }
+      .modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.4);
+        border: 0.5px solid var(--border2);
+        color: var(--text2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background 0.2s;
+      }
+      .modal-close:hover {
+        background: rgba(124, 58, 237, 0.3);
+        color: #fff;
+      }
+      .modal-body {
+        padding: 2rem;
+      }
+      .modal-cat {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--cyan);
+        margin-bottom: 0.5rem;
+      }
+      .modal-title {
+        font-family: var(--display);
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 1rem;
+      }
+      .modal-desc {
+        font-size: 0.95rem;
+        color: var(--text2);
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+      }
+      .modal-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .modal-detail-item {
+        background: var(--bg3);
+        border: 0.5px solid var(--border);
+        border-radius: 10px;
+        padding: 0.85rem 1rem;
+      }
+      .modal-detail-label {
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text3);
+        margin-bottom: 4px;
+      }
+      .modal-detail-val {
+        font-size: 0.88rem;
+        color: var(--text);
+        font-weight: 600;
+      }
+      .modal-tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      /* ── CONTACT ── */
+      #contact {
+        background: var(--bg);
+      }
+      .contact-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+      .contact-info p {
+        color: var(--text2);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+      }
+      .contact-links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .contact-link {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 1rem 1.25rem;
+        background: var(--bg2);
+        border: 0.5px solid var(--border);
+        border-radius: 12px;
+        color: var(--text2);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition:
+          border-color 0.2s,
+          color 0.2s,
+          transform 0.2s;
+      }
+      .contact-link:hover {
+        border-color: var(--cyan);
+        color: var(--cyan-l);
+        transform: translateX(4px);
+      }
+      .contact-link i {
+        color: var(--purple-l);
+        font-size: 1.1rem;
+        width: 20px;
+        text-align: center;
+      }
+
+      .contact-form {
+        background: var(--bg2);
+        border: 0.5px solid var(--border);
+        border-radius: 20px;
+        padding: 2.5rem;
+      }
+      .form-group {
+        margin-bottom: 1.25rem;
+      }
+      .form-group label {
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text3);
+        margin-bottom: 8px;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        background: var(--bg3);
+        border: 0.5px solid var(--border);
+        border-radius: 10px;
+        color: var(--text);
+        font-family: var(--body);
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 0.2s;
+        resize: none;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: var(--purple);
+      }
+      .form-submit {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, var(--purple), var(--cyan));
+        color: #fff;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 0.95rem;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+      }
+      .form-submit:hover {
+        opacity: 0.85;
+        transform: translateY(-2px);
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background: var(--bg2);
+        border: 0.5px solid var(--green);
+        border-radius: 12px;
+        padding: 1rem 1.5rem;
+        color: #6ee7b7;
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        z-index: 999;
+        transform: translateY(100px);
+        opacity: 0;
+        transition:
+          transform 0.4s,
+          opacity 0.4s;
+      }
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        padding: 2rem 4rem;
+        border-top: 0.5px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--bg);
+      }
+      .footer-logo {
+        font-family: var(--display);
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--text2);
+      }
+      .footer-logo span {
+        color: var(--purple-l);
+      }
+      .footer-copy {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+        color: var(--text3);
+        text-transform: uppercase;
+      }
+
+      /* ── ANIMATIONS ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ── MOBILE ── */
+      @media (max-width: 768px) {
+        nav {
+          padding: 1rem 1.5rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        section {
+          padding: 4rem 1.5rem;
+        }
+        #home {
+          padding: 6rem 1.5rem 3rem;
+        }
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+        .hero-card {
+          order: -1;
+        }
+        .avatar-card {
+          padding: 2rem;
+        }
+        .about-grid,
+        .contact-wrapper {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        footer {
+          flex-direction: column;
+          gap: 0.75rem;
+          text-align: center;
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-trail" id="trail"></div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+      <div class="nav-logo">Sebran<span>Malasy</span></div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#skills">Keahlian</a></li>
+        <li><a href="#portfolio">Portofolio</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home">
+      <div class="hero-glow glow-1"></div>
+      <div class="hero-glow glow-2"></div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="hero-eyebrow">// digital profile</p>
+          <h1 class="hero-name">
+            SEBRAN<br /><span class="accent">Malasy</span>
+          </h1>
+          <p class="hero-title">IT/TI &amp; Marketing Student</p>
+          <p class="hero-desc">
+            Mahasiswa IT/TI & Marketing yang bersemangat membangun brand
+            strategy, memahami perilaku konsumen, dan mengembangkan ide kreatif
+            yang berdampak nyata di era digital.
+          </p>
+          <div class="hero-cta">
+            <a href="#portfolio" class="btn-primary">Lihat Portofolio</a>
+            <a href="#contact" class="btn-outline">Hubungi Saya</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="avatar-card">
+            <div class="avatar-big">
+              <div class="avatar-big-inner"></div>
+              <Link:manifest></Link:manifest>
+            </div>
+            <p class="card-name">Sebran Malasy</p>
+            <p class="card-role">IT/TI · Marketing</p>
+            <div class="badge-group">
+              <span class="chip chip-p">Mahasiswa</span>
+              <span class="chip chip-c">Marketing</span>
+              <span class="chip chip-g">IT</span>
+            </div>
+            <div class="status-pill">
+              <span class="dot-pulse"></span>
+              Open to Collaborate
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-inner">
+        <p class="section-tag reveal">// tentang saya</p>
+        <h2 class="section-title reveal">Siapa Sebran Malasy?</h2>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              Saya adalah mahasiswa Teknik Informatika dan Pemasaranik yang
+              memiliki ketertarikan mendalam pada dunia teknologi digital
+              marketing, analisis pasar, dan pengembangan strategi brand yang
+              inovatif.
+            </p>
+            <p>
+              Dengan latar belakang di bidang IT/TI, saya terus mengasah
+              kemampuan dalam memahami tren pasar, perilaku konsumen, dan cara
+              membangun koneksi yang bermakna antara brand dan audiensnya.
+            </p>
+            <p>
+              Selain studi formal, saya aktif mengerjakan proyek-proyek praktis
+              untuk memperkaya pengalaman dan memperluas jaringan di industri.
+            </p>
+          </div>
+          <div class="about-stats reveal">
+            <div class="stat-card">
+              <span class="stat-number" data-target="3">0</span>
+              <span class="stat-desc">Proyek Selesai</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">S1</span>
+              <span class="stat-desc">Jenjang Studi</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-target="5">0</span>
+              <span class="stat-desc">Keahlian Utama</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-target="100">0</span>
+              <span class="stat-desc">% Semangat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-inner">
+        <p class="section-tag reveal">// keahlian</p>
+        <h2 class="section-title reveal">Yang Saya Kuasai</h2>
+        <p class="section-sub reveal">
+          Kumpulan skill yang terus diasah untuk memberikan nilai terbaik.
+        </p>
+        <div class="skills-grid">
+          <div class="skill-item reveal">
+            <div class="skill-header">
+              <div class="skill-icon-wrap">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <h3>Digital Marketing</h3>
+            </div>
+            <p>
+              Merancang dan mengeksekusi kampanye digital yang efektif di
+              berbagai platform media sosial.
+            </p>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar-label">
+                <span>Level</span><span>85%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-bar-fill" data-width="85"></div>
+              </div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-header">
+              <div class="skill-icon-wrap">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+              </div>
+              <h3>Market Analysis</h3>
+            </div>
+            <p>
+              Menganalisis data pasar dan tren konsumen untuk mendukung
+              keputusan bisnis yang tepat.
+            </p>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar-label">
+                <span>Level</span><span>80%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-bar-fill" data-width="80"></div>
+              </div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-header">
+              <div class="skill-icon-wrap">
+                <i class="fa-solid fa-bullseye"></i>
+              </div>
+              <h3>Brand Strategy</h3>
+            </div>
+            <p>
+              Membangun identitas dan strategi brand yang kuat, konsisten, dan
+              berkesan di benak konsumen.
+            </p>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar-label">
+                <span>Level</span><span>78%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-bar-fill" data-width="78"></div>
+              </div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-header">
+              <div class="skill-icon-wrap">
+                <i class="fa-solid fa-pen-nib"></i>
+              </div>
+              <h3>Content Creation</h3>
+            </div>
+            <p>
+              Membuat konten yang menarik dan relevan untuk meningkatkan
+              engagement dan brand awareness.
+            </p>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar-label">
+                <span>Level</span><span>82%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-bar-fill" data-width="82"></div>
+              </div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-header">
+              <div class="skill-icon-wrap">
+                <i class="fa-solid fa-handshake"></i>
+              </div>
+              <h3>Presentasi & Pitching</h3>
+            </div>
+            <p>
+              Menyampaikan ide dan proposal bisnis dengan cara yang meyakinkan
+              dan berdampak.
+            </p>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar-label">
+                <span>Level</span><span>88%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-bar-fill" data-width="88"></div>
+              </div>
+            </div>
+          </div>
+          <div class="skill-item reveal">
+            <div class="skill-header">
+              <div class="skill-icon-wrap">
+                <i class="fa-solid fa-database"></i>
+              </div>
+              <h3>Data & Analytics</h3>
+            </div>
+            <p>
+              Membaca dan menginterpretasikan data untuk mengoptimalkan performa
+              kampanye dan strategi.
+            </p>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar-label">
+                <span>Level</span><span>75%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-bar-fill" data-width="75"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <div class="section-inner">
+        <p class="section-tag reveal">// portofolio</p>
+        <h2 class="section-title reveal">Proyek Pilihan</h2>
+        <p class="section-sub reveal">
+          Klik kartu proyek untuk melihat detail lengkap. Filter berdasarkan
+          kategori.
+        </p>
+
+        <!-- FILTER -->
+        <div class="filter-bar reveal">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="brand">Brand Strategy</button>
+          <button class="filter-btn" data-filter="research">
+            Market Research
+          </button>
+          <button class="filter-btn" data-filter="campaign">
+            Digital Campaign
+          </button>
+          <button class="filter-btn" data-filter="content">Content</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+          <!-- 1 -->
+          <div
+            class="project-card reveal"
+            data-cat="brand"
+            data-title="Kampanye Rebranding UMKM"
+            data-cat-label="Brand Strategy"
+            data-year="2024"
+            data-desc="Merancang ulang identitas visual dan strategi komunikasi untuk UMKM lokal agar lebih relevan dengan target pasar generasi muda. Proyek mencakup riset kompetitor, pembuatan brand guideline baru, dan implementasi di semua channel digital."
+            data-role="Brand Strategist"
+            data-duration="3 Bulan"
+            data-team="4 Orang"
+            data-outcome="+45% Engagement"
+            data-tags="Branding,Social Media,Strategy,Identity"
+            data-thumb="thumb-1"
+            data-icon="fa-store"
+            data-color="#a78bfa"
+          >
+            <div class="project-thumb thumb-1">
+              <i class="fa-solid fa-store" style="color: #a78bfa"></i>
+              <div class="overlay">↗ Lihat Detail</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <p class="project-tag">Brand Strategy</p>
+                <p class="project-year">2024</p>
+              </div>
+              <h3 class="project-title">Kampanye Rebranding UMKM</h3>
+              <p class="project-desc">
+                Merancang ulang identitas visual dan strategi komunikasi untuk
+                UMKM lokal agar relevan dengan Gen Z.
+              </p>
+              <div class="project-footer">
+                <div class="project-tags">
+                  <span class="ptag">Branding</span>
+                  <span class="ptag">Social Media</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right project-arrow"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2 -->
+          <div
+            class="project-card reveal"
+            data-cat="research"
+            data-title="Riset Perilaku Konsumen Gen Z"
+            data-cat-label="Market Research"
+            data-year="2024"
+            data-desc="Penelitian mendalam tentang pola belanja dan preferensi konsumen Gen Z di platform e-commerce Indonesia. Menggunakan metode survei (n=250) dan analisis data kualitatif untuk menghasilkan insight yang dapat ditindaklanjuti."
+            data-role="Lead Researcher"
+            data-duration="2 Bulan"
+            data-team="3 Orang"
+            data-outcome="250 Responden"
+            data-tags="Research,Analytics,Report,Survey"
+            data-thumb="thumb-2"
+            data-icon="fa-chart-pie"
+            data-color="#67e8f9"
+          >
+            <div class="project-thumb thumb-2">
+              <i class="fa-solid fa-chart-pie" style="color: #67e8f9"></i>
+              <div class="overlay">↗ Lihat Detail</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <p class="project-tag">Market Research</p>
+                <p class="project-year">2024</p>
+              </div>
+              <h3 class="project-title">Riset Perilaku Konsumen Gen Z</h3>
+              <p class="project-desc">
+                Penelitian mendalam tentang pola belanja Gen Z di e-commerce
+                Indonesia dengan 250 responden.
+              </p>
+              <div class="project-footer">
+                <div class="project-tags">
+                  <span class="ptag">Research</span>
+                  <span class="ptag">Analytics</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right project-arrow"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 -->
+          <div
+            class="project-card reveal"
+            data-cat="campaign"
+            data-title="Kampanye Digital Produk Lokal"
+            data-cat-label="Digital Campaign"
+            data-year="2023"
+            data-desc="Merencanakan dan mengelola kampanye media sosial terpadu untuk meningkatkan awareness dan penjualan produk lokal. Kampanye berjalan di Instagram, TikTok, dan YouTube selama 6 minggu dengan hasil melebihi target."
+            data-role="Campaign Manager"
+            data-duration="6 Minggu"
+            data-team="5 Orang"
+            data-outcome="+60% Penjualan"
+            data-tags="Campaign,Content,Growth,Instagram,TikTok"
+            data-thumb="thumb-3"
+            data-icon="fa-rocket"
+            data-color="#6ee7b7"
+          >
+            <div class="project-thumb thumb-3">
+              <i class="fa-solid fa-rocket" style="color: #6ee7b7"></i>
+              <div class="overlay">↗ Lihat Detail</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <p class="project-tag">Digital Campaign</p>
+                <p class="project-year">2023</p>
+              </div>
+              <h3 class="project-title">Kampanye Digital Produk Lokal</h3>
+              <p class="project-desc">
+                Kampanye sosmed terpadu di Instagram, TikTok, dan YouTube yang
+                menghasilkan +60% penjualan.
+              </p>
+              <div class="project-footer">
+                <div class="project-tags">
+                  <span class="ptag">Campaign</span>
+                  <span class="ptag">Growth</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right project-arrow"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 -->
+          <div
+            class="project-card reveal"
+            data-cat="content"
+            data-title="Strategi Konten Instagram Brand Fashion"
+            data-cat-label="Content"
+            data-year="2023"
+            data-desc="Mengembangkan strategi konten bulanan untuk brand fashion lokal, mencakup perencanaan editorial, pembuatan copy, brief kreatif untuk fotografer, dan analisis performa setiap post. Follower tumbuh organik dari 2K menjadi 15K dalam 4 bulan."
+            data-role="Content Strategist"
+            data-duration="4 Bulan"
+            data-team="2 Orang"
+            data-outcome="2K → 15K Followers"
+            data-tags="Content Strategy,Copywriting,Instagram,Analytics"
+            data-thumb="thumb-4"
+            data-icon="fa-camera"
+            data-color="#fbbf24"
+          >
+            <div class="project-thumb thumb-4">
+              <i class="fa-solid fa-camera" style="color: #fbbf24"></i>
+              <div class="overlay">↗ Lihat Detail</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <p class="project-tag">Content</p>
+                <p class="project-year">2023</p>
+              </div>
+              <h3 class="project-title">
+                Strategi Konten Instagram Brand Fashion
+              </h3>
+              <p class="project-desc">
+                Pertumbuhan organik dari 2K ke 15K followers dalam 4 bulan
+                melalui strategi konten yang konsisten.
+              </p>
+              <div class="project-footer">
+                <div class="project-tags">
+                  <span class="ptag">Content</span>
+                  <span class="ptag">Copywriting</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right project-arrow"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 -->
+          <div
+            class="project-card reveal"
+            data-cat="research"
+            data-title="Analisis Kompetitor Industri F&B"
+            data-cat-label="Market Research"
+            data-year="2023"
+            data-desc="Melakukan analisis komprehensif terhadap 10 pemain utama di industri F&B Aceh, mencakup positioning, pricing strategy, digital presence, dan customer sentiment. Laporan digunakan sebagai dasar strategi masuk pasar klien."
+            data-role="Market Analyst"
+            data-duration="5 Minggu"
+            data-team="2 Orang"
+            data-outcome="10 Kompetitor Dianalisis"
+            data-tags="Competitive Analysis,F&B,Strategy,Report"
+            data-thumb="thumb-5"
+            data-icon="fa-utensils"
+            data-color="#818cf8"
+          >
+            <div class="project-thumb thumb-5">
+              <i class="fa-solid fa-utensils" style="color: #818cf8"></i>
+              <div class="overlay">↗ Lihat Detail</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <p class="project-tag">Market Research</p>
+                <p class="project-year">2023</p>
+              </div>
+              <h3 class="project-title">Analisis Kompetitor Industri F&B</h3>
+              <p class="project-desc">
+                Analisis 10 pemain utama industri F&B Aceh untuk strategi masuk
+                pasar klien baru.
+              </p>
+              <div class="project-footer">
+                <div class="project-tags">
+                  <span class="ptag">Analysis</span>
+                  <span class="ptag">Strategy</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right project-arrow"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 -->
+          <div
+            class="project-card reveal"
+            data-cat="campaign"
+            data-title="Event Marketing Kampus"
+            data-cat-label="Digital Campaign"
+            data-year="2022"
+            data-desc="Menjadi koordinator pemasaran untuk event bisnis tahunan kampus, mencakup seluruh promosi digital, desain materi, koordinasi sponsor, dan dokumentasi acara. Event dihadiri lebih dari 500 peserta melebihi target awal 300 orang."
+            data-role="Marketing Coordinator"
+            data-duration="2 Bulan"
+            data-team="8 Orang"
+            data-outcome="500+ Peserta"
+            data-tags="Event,Marketing,Coordination,Sponsorship"
+            data-thumb="thumb-6"
+            data-icon="fa-calendar-star"
+            data-color="#34d399"
+          >
+            <div class="project-thumb thumb-6">
+              <i class="fa-solid fa-calendar-days" style="color: #34d399"></i>
+              <div class="overlay">↗ Lihat Detail</div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <p class="project-tag">Digital Campaign</p>
+                <p class="project-year">2022</p>
+              </div>
+              <h3 class="project-title">Event Marketing Kampus</h3>
+              <p class="project-desc">
+                Koordinasi pemasaran event bisnis tahunan kampus yang berhasil
+                menarik 500+ peserta.
+              </p>
+              <div class="project-footer">
+                <div class="project-tags">
+                  <span class="ptag">Event</span>
+                  <span class="ptag">Coordination</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right project-arrow"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL -->
+    <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+      <div class="modal" id="modal">
+        <div class="modal-thumb" id="modalThumb">
+          <i
+            id="modalIcon"
+            class="fa-solid fa-store"
+            style="font-size: 3.5rem"
+          ></i>
+          <button class="modal-close" onclick="closeModalBtn()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-cat" id="modalCat"></p>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div class="modal-details">
+            <div class="modal-detail-item">
+              <div class="modal-detail-label">Peran</div>
+              <div class="modal-detail-val" id="modalRole"></div>
+            </div>
+            <div class="modal-detail-item">
+              <div class="modal-detail-label">Durasi</div>
+              <div class="modal-detail-val" id="modalDuration"></div>
+            </div>
+            <div class="modal-detail-item">
+              <div class="modal-detail-label">Tim</div>
+              <div class="modal-detail-val" id="modalTeam"></div>
+            </div>
+            <div class="modal-detail-item">
+              <div class="modal-detail-label">Hasil</div>
+              <div
+                class="modal-detail-val"
+                id="modalOutcome"
+                style="color: #6ee7b7"
+              ></div>
+            </div>
+          </div>
+          <div class="modal-tags" id="modalTags"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-inner">
+        <p class="section-tag reveal">// kontak</p>
+        <h2 class="section-title reveal">Mari Terhubung</h2>
+        <div class="contact-wrapper">
+          <div class="contact-info reveal">
+            <p>
+              Terbuka untuk kolaborasi, diskusi, atau sekadar ngobrol seputar
+              bisnis dan marketing. Jangan ragu untuk menghubungi saya!
+            </p>
+            <div class="contact-links">
+              <a href="mailto:syebran02@email.com" class="contact-link">
+                <i class="fa-solid fa-envelope"></i>
+                syebran02@email.com
+              </a>
+              <a href="#" class="contact-link">
+                <i class="fa-brands fa-instagram"></i>
+                @sebran_m
+              </a>
+
+              <a href="#" class="contact-link">
+                <i class="fa-brands fa-whatsapp"></i>
+                +62 8xx xxxx xxxx
+              </a>
+            </div>
+          </div>
+          <div class="contact-form reveal">
+            <div class="form-group">
+              <label>Nama</label>
+              <input type="text" id="fname" placeholder="Nama lengkap Anda" />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="femail" placeholder="email@contoh.com" />
+            </div>
+            <div class="form-group">
+              <label>Pesan</label>
+              <textarea
+                id="fmsg"
+                rows="4"
+                placeholder="Tulis pesan Anda di sini..."
+              ></textarea>
+            </div>
+            <button class="form-submit" onclick="sendMsg()">
+              Kirim Pesan &nbsp;→
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">Sebran<span>Malasy</span></div>
+      <div class="footer-copy">© 2026 · All rights reserved</div>
+    </footer>
+
+    <div class="toast" id="toast">✓ Pesan terkirim! Terima kasih.</div>
+
+    <script>
+      /* ── CURSOR ── */
+      const cursor = document.getElementById("cursor");
+      const trail = document.getElementById("trail");
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.left = e.clientX - 6 + "px";
+        cursor.style.top = e.clientY - 6 + "px";
+        trail.style.left = e.clientX - 18 + "px";
+        trail.style.top = e.clientY - 18 + "px";
+      });
+
+      /* ── NAVBAR SCROLL ── */
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("navbar")
+          .classList.toggle("scrolled", window.scrollY > 60);
+      });
+
+      /* ── REVEAL ON SCROLL ── */
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+              setTimeout(() => e.target.classList.add("visible"), i * 80);
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      reveals.forEach((el) => observer.observe(el));
+
+      /* ── SKILL BARS ── */
+      const barObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target
+                .querySelectorAll(".skill-bar-fill")
+                .forEach((bar) => {
+                  bar.style.width = bar.dataset.width + "%";
+                });
+              barObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.3 },
+      );
+      document
+        .querySelectorAll(".skill-item")
+        .forEach((el) => barObserver.observe(el));
+
+      /* ── COUNT UP ── */
+      const countObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.querySelectorAll("[data-target]").forEach((el) => {
+                const target = +el.dataset.target;
+                let count = 0;
+                const step = Math.ceil(target / 40);
+                const timer = setInterval(() => {
+                  count = Math.min(count + step, target);
+                  el.textContent = count + (target === 100 ? "" : "+");
+                  if (count >= target) clearInterval(timer);
+                }, 40);
+              });
+              countObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+      document
+        .querySelectorAll(".about-stats")
+        .forEach((el) => countObserver.observe(el));
+
+      /* ── PORTFOLIO FILTER ── */
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".filter-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const filter = btn.dataset.filter;
+          document.querySelectorAll(".project-card").forEach((card) => {
+            if (filter === "all" || card.dataset.cat === filter) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      /* ── PROJECT MODAL ── */
+      document.querySelectorAll(".project-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const d = card.dataset;
+          document.getElementById("modalThumb").className =
+            "modal-thumb " + d.thumb;
+          document.getElementById("modalIcon").className = "fa-solid " + d.icon;
+          document.getElementById("modalIcon").style.color = d.color;
+          document.getElementById("modalIcon").style.fontSize = "3.5rem";
+          document.getElementById("modalCat").textContent = d.catLabel;
+          document.getElementById("modalTitle").textContent = d.title;
+          document.getElementById("modalDesc").textContent = d.desc;
+          document.getElementById("modalRole").textContent = d.role;
+          document.getElementById("modalDuration").textContent = d.duration;
+          document.getElementById("modalTeam").textContent = d.team;
+          document.getElementById("modalOutcome").textContent = d.outcome;
+          const tagsEl = document.getElementById("modalTags");
+          tagsEl.innerHTML = d.tags
+            .split(",")
+            .map((t) => `<span class="ptag">${t.trim()}</span>`)
+            .join("");
+          document.getElementById("modalBackdrop").classList.add("open");
+          document.body.style.overflow = "hidden";
+        });
+      });
+
+      function closeModal(e) {
+        if (e.target === document.getElementById("modalBackdrop"))
+          closeModalBtn();
+      }
+      function closeModalBtn() {
+        document.getElementById("modalBackdrop").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModalBtn();
+      });
+
+      /* ── FORM SUBMIT ── */
+      function sendMsg() {
+        const name = document.getElementById("fname").value.trim();
+        const email = document.getElementById("femail").value.trim();
+        const msg = document.getElementById("fmsg").value.trim();
+        if (!name || !email || !msg) {
+          alert("Mohon lengkapi semua field.");
+          return;
+        }
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        document.getElementById("fname").value = "";
+        document.getElementById("femail").value = "";
+        document.getElementById("fmsg").value = "";
+        setTimeout(() => toast.classList.remove("show"), 3500);
+      }
+
+      /* ── SMOOTH SCROLL ── */
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.querySelector(a.getAttribute("href"));
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    </script>
+  </body>
+</html>
